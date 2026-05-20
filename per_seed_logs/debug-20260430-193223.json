@@ -1,0 +1,60 @@
+{
+  "log": [
+    {
+      "round": 0,
+      "train_loss_mean": 11782130.97437703,
+      "global_delta_norm": 56.17723603281704,
+      "global_state_diff_actual": 56.17723596065174,
+      "client_delta_norm_mean": 127.33519054789163,
+      "client_delta_norm_min": 55.76579719045514,
+      "client_delta_norm_max": 216.35163652741937,
+      "global_auc": 0.7506358585614011,
+      "round_seconds": 68.7
+    },
+    {
+      "round": 1,
+      "train_loss_mean": 1872068744.11543,
+      "global_delta_norm": 215.7564894842565,
+      "global_state_diff_actual": 215.756494045584,
+      "client_delta_norm_mean": 218.77225350052095,
+      "client_delta_norm_min": 35.24705761546816,
+      "client_delta_norm_max": 375.80838194583043,
+      "global_auc": 0.3142525843867184,
+      "round_seconds": 68.4
+    },
+    {
+      "round": 2,
+      "train_loss_mean": 31074214577.68863,
+      "global_delta_norm": 192.71709227135608,
+      "global_state_diff_actual": 192.71710232555924,
+      "client_delta_norm_mean": 196.1440319823852,
+      "client_delta_norm_min": 39.79658826361263,
+      "client_delta_norm_max": 358.4934749012049,
+      "global_auc": 0.6851100652733004,
+      "round_seconds": 69.4
+    },
+    {
+      "round": 3,
+      "train_loss_mean": 317905497177.3121,
+      "global_delta_norm": 199.41624154703067,
+      "global_state_diff_actual": 199.4162416248311,
+      "client_delta_norm_mean": 202.60794685830115,
+      "client_delta_norm_min": 18.569007178947736,
+      "client_delta_norm_max": 335.18528020893615,
+      "global_auc": 0.5774855785292163,
+      "round_seconds": 69.6
+    },
+    {
+      "round": 4,
+      "train_loss_mean": 302400013172.85913,
+      "global_delta_norm": 44.580411343132184,
+      "global_state_diff_actual": 44.58041199538622,
+      "client_delta_norm_mean": 47.97193024096366,
+      "client_delta_norm_min": 10.503095396759477,
+      "client_delta_norm_max": 308.34386575405597,
+      "global_auc": 0.4972763257096976,
+      "round_seconds": 69.0
+    }
+  ],
+  "init_auc": 0.763167930245886
+}

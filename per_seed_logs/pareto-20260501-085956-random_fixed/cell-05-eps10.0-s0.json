@@ -1,0 +1,146 @@
+{
+  "result": {
+    "epsilon": 10.0,
+    "delta_auc": -8.134857462460676e-05,
+    "is_clean": false,
+    "backbone": "lstm_ae",
+    "aggregator": "fedavg",
+    "attack": "drift_mimicking",
+    "seed": 0,
+    "malicious_ratio": 0.2,
+    "malicious_indices": [
+      1,
+      7,
+      8,
+      12,
+      15,
+      19
+    ],
+    "rounds": 30,
+    "global_auc": 0.7773813485746246,
+    "auc_trajectory": [
+      0.7741753056431476,
+      0.7760615289476033,
+      0.7780011093127182,
+      0.7783227039806899,
+      0.7777775721740896,
+      0.7781716943109291,
+      0.7787520729679894,
+      0.779092873247322,
+      0.7792547931827242,
+      0.7788608214091796,
+      0.7785922938018005,
+      0.7787607967027191,
+      0.778489903093142,
+      0.7787139812852666,
+      0.7784838051968308,
+      0.7781330634224556,
+      0.7777287846601975,
+      0.7776158322379015,
+      0.7776730782750434,
+      0.7775471702527513,
+      0.777487849605286,
+      0.7770236113555319,
+      0.7770615146641942,
+      0.7770633668491457,
+      0.7771847766188534,
+      0.7773727755391433,
+      0.7770076463539346,
+      0.7773918274036754,
+      0.7771665000875568,
+      0.7773813485746246
+    ],
+    "per_client_auc": {
+      "machine-1-1": 0.9336620271201579,
+      "machine-1-2": 0.8600974685133072,
+      "machine-1-3": 0.7761597273308589,
+      "machine-1-4": 0.8048385439375771,
+      "machine-1-5": 0.9331483440442861,
+      "machine-1-6": 0.914110721859835,
+      "machine-1-7": 0.8873644139197834,
+      "machine-1-8": 0.6759690599720642,
+      "machine-2-1": 0.6861063649133868,
+      "machine-2-2": 0.5928179943379773,
+      "machine-2-3": 0.9322902476248703,
+      "machine-2-4": 0.784464280192232,
+      "machine-2-5": 0.9244627804425524,
+      "machine-2-6": 0.8183801052768044,
+      "machine-2-7": 0.9452364542937729,
+      "machine-2-8": 0.9899665474323416,
+      "machine-2-9": 0.9733885463309837,
+      "machine-3-1": 0.9117396215709106,
+      "machine-3-2": 0.5635000260517677,
+      "machine-3-3": 0.6643809322747936,
+      "machine-3-4": 0.9259271303789403,
+      "machine-3-5": 0.8116102562410705,
+      "machine-3-6": 0.9492458705302823,
+      "machine-3-7": 0.7454973581850102,
+      "machine-3-8": 0.8712317186908276,
+      "machine-3-9": 0.8788431619151518,
+      "machine-3-10": 0.9187052819960679,
+      "machine-3-11": 0.8902310899782986
+    },
+    "train_seconds": 1283.7,
+    "device": "cuda"
+  },
+  "config": {
+    "experiment": {
+      "name": "w1-baseline",
+      "seed": 0,
+      "device": "cuda"
+    },
+    "data": {
+      "dataset": "smd",
+      "root": "${SMD_ROOT}",
+      "window": 5,
+      "stride": 1,
+      "normalize": "zscore",
+      "shard_by": "entity",
+      "num_clients": 28
+    },
+    "model": {
+      "name": "lstm_ae",
+      "hidden_dim": 80,
+      "lstmae_hidden_dim": 64,
+      "alpha": 0.5,
+      "beta": 0.5
+    },
+    "fl": {
+      "rounds": 30,
+      "local_epochs": 5,
+      "batch_size": 128,
+      "lr": "1e-3",
+      "optimizer": "adam",
+      "aggregator": "fedavg",
+      "trimmed_mean": {
+        "trim_ratio": 0.2
+      }
+    },
+    "attack": {
+      "name": "drift_mimicking",
+      "malicious_ratio": 0.2,
+      "gaussian": {
+        "sigma": 5.0
+      },
+      "sign_flip": {
+        "scale": 5.0
+      },
+      "drift_mimicking": {
+        "epsilon": 10.0,
+        "direction": "random_fixed",
+        "drift_estimator": "oracle",
+        "ewma_decay": 0.9,
+        "seed": 0
+      }
+    },
+    "eval": {
+      "metric": "auc",
+      "threshold": "percentile",
+      "percentile": 99.0
+    },
+    "logging": {
+      "out_dir": "results",
+      "save_per_round": false
+    }
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "result": {
+    "epsilon": 5.0,
+    "delta_auc": 0.10834082982336701,
+    "is_clean": false,
+    "backbone": "lstm_ae",
+    "aggregator": "fedavg",
+    "attack": "drift_mimicking",
+    "seed": 0,
+    "malicious_ratio": 0.2,
+    "malicious_indices": [
+      1,
+      7,
+      8,
+      12,
+      15,
+      19
+    ],
+    "rounds": 30,
+    "global_auc": 0.6138565816567899,
+    "auc_trajectory": [
+      0.665995151012111,
+      0.6654826036115412,
+      0.6651095866721685,
+      0.6647580669850002,
+      0.6644913332974016,
+      0.6639680740124096,
+      0.6636394798500944,
+      0.6629005520369091,
+      0.6624756905010916,
+      0.6617152067131913,
+      0.6611124230297581,
+      0.6603053844846883,
+      0.6594451606729589,
+      0.6584657933796313,
+      0.6571887989030272,
+      0.6560081221793468,
+      0.6543607208666558,
+      0.6527305916733972,
+      0.6507704464629354,
+      0.6486275709185246,
+      0.6461622218301998,
+      0.6433278498958879,
+      0.6405705016795518,
+      0.6370663667811376,
+      0.6336922910126463,
+      0.6297360136402471,
+      0.6258979677856471,
+      0.6218415483167091,
+      0.6177329826165722,
+      0.6138565816567899
+    ],
+    "per_client_auc": {
+      "psm-chunk-00": 0.6138565816567899,
+      "psm-chunk-01": 0.6138565816567899,
+      "psm-chunk-02": 0.6138565816567899,
+      "psm-chunk-03": 0.6138565816567899,
+      "psm-chunk-04": 0.6138565816567899,
+      "psm-chunk-05": 0.6138565816567899,
+      "psm-chunk-06": 0.6138565816567899,
+      "psm-chunk-07": 0.6138565816567899,
+      "psm-chunk-08": 0.6138565816567899,
+      "psm-chunk-09": 0.6138565816567899,
+      "psm-chunk-10": 0.6138565816567899,
+      "psm-chunk-11": 0.6138565816567899,
+      "psm-chunk-12": 0.6138565816567899,
+      "psm-chunk-13": 0.6138565816567899,
+      "psm-chunk-14": 0.6138565816567899,
+      "psm-chunk-15": 0.6138565816567899,
+      "psm-chunk-16": 0.6138565816567899,
+      "psm-chunk-17": 0.6138565816567899,
+      "psm-chunk-18": 0.6138565816567899,
+      "psm-chunk-19": 0.6138565816567899,
+      "psm-chunk-20": 0.6138565816567899,
+      "psm-chunk-21": 0.6138565816567899,
+      "psm-chunk-22": 0.6138565816567899,
+      "psm-chunk-23": 0.6138565816567899,
+      "psm-chunk-24": 0.6138565816567899,
+      "psm-chunk-25": 0.6138565816567899,
+      "psm-chunk-26": 0.6138565816567899,
+      "psm-chunk-27": 0.6138565816567899
+    },
+    "train_seconds": 354.6,
+    "device": "cuda"
+  },
+  "config": {
+    "experiment": {
+      "name": "w1-baseline",
+      "seed": 0,
+      "device": "cuda"
+    },
+    "data": {
+      "dataset": "psm",
+      "root": "${SMD_ROOT}",
+      "psm_root": "${PSM_ROOT}",
+      "window": 5,
+      "stride": 1,
+      "normalize": "zscore",
+      "shard_by": "entity",
+      "num_clients": 28
+    },
+    "model": {
+      "name": "lstm_ae",
+      "hidden_dim": 80,
+      "lstmae_hidden_dim": 64,
+      "alpha": 0.5,
+      "beta": 0.5
+    },
+    "fl": {
+      "rounds": 30,
+      "local_epochs": 5,
+      "batch_size": 128,
+      "lr": "1e-3",
+      "optimizer": "adam",
+      "aggregator": "fedavg",
+      "trimmed_mean": {
+        "trim_ratio": 0.2
+      }
+    },
+    "attack": {
+      "name": "drift_mimicking",
+      "malicious_ratio": 0.2,
+      "gaussian": {
+        "sigma": 5.0
+      },
+      "sign_flip": {
+        "scale": 5.0
+      },
+      "drift_mimicking": {
+        "epsilon": 5.0,
+        "direction": "anti_drift",
+        "drift_estimator": "oracle",
+        "ewma_decay": 0.9,
+        "seed": 0,
+        "k_subspace": 3
+      }
+    },
+    "eval": {
+      "metric": "auc",
+      "threshold": "percentile",
+      "percentile": 99.0
+    },
+    "logging": {
+      "out_dir": "results",
+      "save_per_round": false
+    }
+  }
+}

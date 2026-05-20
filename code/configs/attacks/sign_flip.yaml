@@ -1,0 +1,5 @@
+attack:
+  name: sign_flip
+  malicious_ratio: 0.2
+  sign_flip:
+    scale: 1.0

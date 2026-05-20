@@ -1,0 +1,75 @@
+{
+  "result": {
+    "epsilon": null,
+    "is_clean": true,
+    "global_auc": 0.7221974114801569,
+    "train_seconds": 0,
+    "aggregator": "fedavg",
+    "attack": "none",
+    "seed": 1,
+    "skipped": true,
+    "note": "clean AUC reused from prior run; CLI override"
+  },
+  "config": {
+    "experiment": {
+      "name": "w1-baseline",
+      "seed": 0,
+      "device": "cuda"
+    },
+    "data": {
+      "dataset": "psm",
+      "root": "${SMD_ROOT}",
+      "psm_root": "${PSM_ROOT}",
+      "window": 5,
+      "stride": 1,
+      "normalize": "zscore",
+      "shard_by": "entity",
+      "num_clients": 28
+    },
+    "model": {
+      "name": "lstm_ae",
+      "hidden_dim": 80,
+      "lstmae_hidden_dim": 64,
+      "alpha": 0.5,
+      "beta": 0.5
+    },
+    "fl": {
+      "rounds": 30,
+      "local_epochs": 5,
+      "batch_size": 128,
+      "lr": "1e-3",
+      "optimizer": "adam",
+      "aggregator": "fedavg",
+      "trimmed_mean": {
+        "trim_ratio": 0.2
+      }
+    },
+    "attack": {
+      "name": "none",
+      "malicious_ratio": 0.2,
+      "gaussian": {
+        "sigma": 5.0
+      },
+      "sign_flip": {
+        "scale": 5.0
+      },
+      "drift_mimicking": {
+        "epsilon": 1.0,
+        "direction": "anti_drift",
+        "drift_estimator": "oracle",
+        "ewma_decay": 0.9,
+        "seed": 0,
+        "k_subspace": 3
+      }
+    },
+    "eval": {
+      "metric": "auc",
+      "threshold": "percentile",
+      "percentile": 99.0
+    },
+    "logging": {
+      "out_dir": "results",
+      "save_per_round": false
+    }
+  }
+}

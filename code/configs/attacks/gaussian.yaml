@@ -1,0 +1,5 @@
+attack:
+  name: gaussian
+  malicious_ratio: 0.2
+  gaussian:
+    sigma: 1.0

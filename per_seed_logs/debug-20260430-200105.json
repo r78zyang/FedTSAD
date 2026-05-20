@@ -1,0 +1,115 @@
+{
+  "log": [
+    {
+      "round": 0,
+      "train_loss_mean": 0.21411825405590257,
+      "global_delta_norm": 7.0392579473337396,
+      "global_state_diff_actual": 7.039257903938,
+      "client_delta_norm_mean": 17.82242788748317,
+      "client_delta_norm_min": 16.48885106631931,
+      "client_delta_norm_max": 20.55443670387331,
+      "global_auc": 0.7674975611457535,
+      "round_seconds": 68.8
+    },
+    {
+      "round": 1,
+      "train_loss_mean": 0.20633905779445574,
+      "global_delta_norm": 7.3833681200245245,
+      "global_state_diff_actual": 7.383368119772249,
+      "client_delta_norm_mean": 16.531740286675205,
+      "client_delta_norm_min": 13.147823210310156,
+      "client_delta_norm_max": 21.133105602452932,
+      "global_auc": 0.7715624975504172,
+      "round_seconds": 69.1
+    },
+    {
+      "round": 2,
+      "train_loss_mean": 0.2092507422144691,
+      "global_delta_norm": 5.4717982378223375,
+      "global_state_diff_actual": 5.471798206334576,
+      "client_delta_norm_mean": 15.13470312447111,
+      "client_delta_norm_min": 11.019783149153815,
+      "client_delta_norm_max": 20.068692235854613,
+      "global_auc": 0.7714537342792693,
+      "round_seconds": 69.5
+    },
+    {
+      "round": 3,
+      "train_loss_mean": 0.18978242074366172,
+      "global_delta_norm": 4.610224146436717,
+      "global_state_diff_actual": 4.610224147749798,
+      "client_delta_norm_mean": 14.804242577857881,
+      "client_delta_norm_min": 10.520092287429495,
+      "client_delta_norm_max": 20.071839607100067,
+      "global_auc": 0.7725743172614509,
+      "round_seconds": 69.4
+    },
+    {
+      "round": 4,
+      "train_loss_mean": 0.19511022886883783,
+      "global_delta_norm": 4.295690206587375,
+      "global_state_diff_actual": 4.295690195530374,
+      "client_delta_norm_mean": 14.903831704274628,
+      "client_delta_norm_min": 10.281472890058936,
+      "client_delta_norm_max": 21.868419027181545,
+      "global_auc": 0.772389615895083,
+      "round_seconds": 69.6
+    },
+    {
+      "round": 5,
+      "train_loss_mean": 0.17511904114965154,
+      "global_delta_norm": 4.052557454728626,
+      "global_state_diff_actual": 4.052557456854378,
+      "client_delta_norm_mean": 14.834857365676923,
+      "client_delta_norm_min": 10.205524556100766,
+      "client_delta_norm_max": 21.73952159787527,
+      "global_auc": 0.7724862254878092,
+      "round_seconds": 69.5
+    },
+    {
+      "round": 6,
+      "train_loss_mean": 0.1772556337946318,
+      "global_delta_norm": 3.9390182571293653,
+      "global_state_diff_actual": 3.939018232658322,
+      "client_delta_norm_mean": 14.949002037694314,
+      "client_delta_norm_min": 10.05780508597579,
+      "client_delta_norm_max": 21.510610082571127,
+      "global_auc": 0.7722601662484775,
+      "round_seconds": 69.5
+    },
+    {
+      "round": 7,
+      "train_loss_mean": 0.16846653237820255,
+      "global_delta_norm": 3.7911723526804146,
+      "global_state_diff_actual": 3.791172351697792,
+      "client_delta_norm_mean": 14.775784387781746,
+      "client_delta_norm_min": 10.009941345393733,
+      "client_delta_norm_max": 20.94863160274546,
+      "global_auc": 0.7723190832955191,
+      "round_seconds": 69.6
+    },
+    {
+      "round": 8,
+      "train_loss_mean": 0.1776812860333515,
+      "global_delta_norm": 3.754972342600689,
+      "global_state_diff_actual": 3.754972334353897,
+      "client_delta_norm_mean": 14.981491913838301,
+      "client_delta_norm_min": 10.058670948621181,
+      "client_delta_norm_max": 20.789054446270804,
+      "global_auc": 0.7698841261604672,
+      "round_seconds": 70.7
+    },
+    {
+      "round": 9,
+      "train_loss_mean": 0.18625777133114071,
+      "global_delta_norm": 3.6936739597086943,
+      "global_state_diff_actual": 3.6936739460301045,
+      "client_delta_norm_mean": 14.994229880145769,
+      "client_delta_norm_min": 10.277643226285905,
+      "client_delta_norm_max": 21.417617196289186,
+      "global_auc": 0.7714688148826496,
+      "round_seconds": 70.1
+    }
+  ],
+  "init_auc": 0.7626499974939387
+}

@@ -1,0 +1,60 @@
+{
+  "log": [
+    {
+      "round": 0,
+      "train_loss_mean": 0.23930303424651636,
+      "global_delta_norm": 6.949730302526069,
+      "global_state_diff_actual": 6.949730514795448,
+      "client_delta_norm_mean": 15.101346052179082,
+      "client_delta_norm_min": 13.818510756185749,
+      "client_delta_norm_max": 16.966141885818956,
+      "global_auc": 0.768589963392461,
+      "round_seconds": 63.3
+    },
+    {
+      "round": 1,
+      "train_loss_mean": 0.20339484903077226,
+      "global_delta_norm": 6.261133672475763,
+      "global_state_diff_actual": 6.261133670393311,
+      "client_delta_norm_mean": 12.22545455285967,
+      "client_delta_norm_min": 10.799742342252152,
+      "client_delta_norm_max": 14.794825024933024,
+      "global_auc": 0.7734187793618577,
+      "round_seconds": 61.5
+    },
+    {
+      "round": 2,
+      "train_loss_mean": 0.1839258830012229,
+      "global_delta_norm": 4.3356650450524254,
+      "global_state_diff_actual": 4.335665069647599,
+      "client_delta_norm_mean": 10.210134291048307,
+      "client_delta_norm_min": 8.367936895618989,
+      "client_delta_norm_max": 12.74451992742021,
+      "global_auc": 0.7751276930020979,
+      "round_seconds": 60.9
+    },
+    {
+      "round": 3,
+      "train_loss_mean": 0.17188323939532166,
+      "global_delta_norm": 3.440172297334648,
+      "global_state_diff_actual": 3.4401723221731846,
+      "client_delta_norm_mean": 9.466564672680038,
+      "client_delta_norm_min": 7.317139010693321,
+      "client_delta_norm_max": 12.186359257375067,
+      "global_auc": 0.7758472022926786,
+      "round_seconds": 61.6
+    },
+    {
+      "round": 4,
+      "train_loss_mean": 0.16325172269345006,
+      "global_delta_norm": 3.0713838472432053,
+      "global_state_diff_actual": 3.071383839662562,
+      "client_delta_norm_mean": 9.138453439582863,
+      "client_delta_norm_min": 6.844943113217339,
+      "client_delta_norm_max": 11.764519671842695,
+      "global_auc": 0.775912259446219,
+      "round_seconds": 62.2
+    }
+  ],
+  "init_auc": 0.763167930245886
+}

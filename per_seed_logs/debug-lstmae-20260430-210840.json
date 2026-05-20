@@ -1,0 +1,57 @@
+{
+  "log": [
+    {
+      "round": 0,
+      "train_loss_mean": 0.27113859831514686,
+      "global_delta_norm": 36.25195734724751,
+      "client_delta_norm_mean": 88.22090206531719,
+      "client_delta_norm_mean_malicious": 245.17061332669377,
+      "client_delta_norm_mean_benign": 25.44101756076656,
+      "global_auc": 0.7596187617312742,
+      "round_seconds": 46.1
+    },
+    {
+      "round": 1,
+      "train_loss_mean": 0.2677086158048572,
+      "global_delta_norm": 27.314709051390512,
+      "client_delta_norm_mean": 67.7847308909511,
+      "client_delta_norm_mean_malicious": 187.7309938906427,
+      "client_delta_norm_mean_benign": 19.806225691074445,
+      "global_auc": 0.7156755956937033,
+      "round_seconds": 45.7
+    },
+    {
+      "round": 2,
+      "train_loss_mean": 0.3843853814393602,
+      "global_delta_norm": 39.4302387762108,
+      "client_delta_norm_mean": 95.30945948910794,
+      "client_delta_norm_mean_malicious": 266.76728934304833,
+      "client_delta_norm_mean_benign": 26.726327547531803,
+      "global_auc": 0.6147581671384779,
+      "round_seconds": 45.8
+    },
+    {
+      "round": 3,
+      "train_loss_mean": 0.9708157463018087,
+      "global_delta_norm": 39.67601028290646,
+      "client_delta_norm_mean": 89.71103779130117,
+      "client_delta_norm_mean_malicious": 251.56758938085244,
+      "client_delta_norm_mean_benign": 24.96841715548066,
+      "global_auc": 0.5553239767642738,
+      "round_seconds": 46.0
+    },
+    {
+      "round": 4,
+      "train_loss_mean": 3.7643578612982913,
+      "global_delta_norm": 46.46589672407601,
+      "client_delta_norm_mean": 95.32520211859307,
+      "client_delta_norm_mean_malicious": 267.0352413983955,
+      "client_delta_norm_mean_benign": 26.64118640667209,
+      "global_auc": 0.5382645867377541,
+      "round_seconds": 46.0
+    }
+  ],
+  "init_auc": 0.7622487441390777,
+  "model": "lstm_ae",
+  "hidden_dim": 64
+}

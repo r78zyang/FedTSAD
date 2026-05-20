@@ -1,0 +1,163 @@
+{
+  "results": [
+    {
+      "epsilon": null,
+      "is_clean": true,
+      "global_auc": 0.7773,
+      "train_seconds": 0,
+      "aggregator": "fedavg",
+      "attack": "none",
+      "seed": 2,
+      "skipped": true,
+      "note": "clean AUC reused from prior run; CLI override"
+    },
+    {
+      "epsilon": 10.0,
+      "delta_auc": 0.07309113193812355,
+      "is_clean": false,
+      "backbone": "lstm_ae",
+      "aggregator": "fedavg",
+      "attack": "drift_mimicking",
+      "seed": 2,
+      "malicious_ratio": 0.2,
+      "malicious_indices": [
+        2,
+        6,
+        7,
+        11,
+        19,
+        22
+      ],
+      "rounds": 30,
+      "global_auc": 0.7042088680618764,
+      "auc_trajectory": [
+        0.765532415181057,
+        0.761391936722638,
+        0.7593289679882713,
+        0.7441456866590026,
+        0.7001639349427328,
+        0.6588296991318798,
+        0.6619860337962534,
+        0.6527991586176066,
+        0.600764804027833,
+        0.6184147391994737,
+        0.5908617720889575,
+        0.5950952470536297,
+        0.4941519229682542,
+        0.5920940479308785,
+        0.44635001280505915,
+        0.5607493250783457,
+        0.7263528275521846,
+        0.7194242254862229,
+        0.7071643491120692,
+        0.6108660977697854,
+        0.7146331598705506,
+        0.7137596108714497,
+        0.7049284744190909,
+        0.701243804891155,
+        0.7059236070679559,
+        0.6203960848054573,
+        0.49233498585099533,
+        0.5085402485800192,
+        0.5728829889361365,
+        0.7042088680618764
+      ],
+      "per_client_auc": {
+        "machine-1-1": 0.6997122839493984,
+        "machine-1-2": 0.7566017511080496,
+        "machine-1-3": 0.6960898234607048,
+        "machine-1-4": 0.7095601643685052,
+        "machine-1-5": 0.7544562136782048,
+        "machine-1-6": 0.8415801967873852,
+        "machine-1-7": 0.8682953039993007,
+        "machine-1-8": 0.6036326589852824,
+        "machine-2-1": 0.7159444186414459,
+        "machine-2-2": 0.7520553327341974,
+        "machine-2-3": 0.8523105599968102,
+        "machine-2-4": 0.39236989374407283,
+        "machine-2-5": 0.5199273173539924,
+        "machine-2-6": 0.3454640550302674,
+        "machine-2-7": 0.8257157083479536,
+        "machine-2-8": 0.8995998053106917,
+        "machine-2-9": 0.8577980513290921,
+        "machine-3-1": 0.8603667565657673,
+        "machine-3-2": 0.5955742292053825,
+        "machine-3-3": 0.47528860818632623,
+        "machine-3-4": 0.9449046960525422,
+        "machine-3-5": 0.36782213876662273,
+        "machine-3-6": 0.5790117069728806,
+        "machine-3-7": 0.45223671173844204,
+        "machine-3-8": 0.5012379210288137,
+        "machine-3-9": 0.8489126486102109,
+        "machine-3-10": 0.935157479474479,
+        "machine-3-11": 0.8731857380266903
+      },
+      "train_seconds": 1290.3,
+      "device": "cuda"
+    }
+  ],
+  "config": {
+    "experiment": {
+      "name": "w1-baseline",
+      "seed": 0,
+      "device": "cuda"
+    },
+    "data": {
+      "dataset": "smd",
+      "root": "${SMD_ROOT}",
+      "psm_root": "${PSM_ROOT}",
+      "window": 5,
+      "stride": 1,
+      "normalize": "zscore",
+      "shard_by": "entity",
+      "num_clients": 28
+    },
+    "model": {
+      "name": "lstm_ae",
+      "hidden_dim": 80,
+      "lstmae_hidden_dim": 64,
+      "alpha": 0.5,
+      "beta": 0.5
+    },
+    "fl": {
+      "rounds": 30,
+      "local_epochs": 5,
+      "batch_size": 128,
+      "lr": "1e-3",
+      "optimizer": "adam",
+      "aggregator": "fedavg",
+      "trimmed_mean": {
+        "trim_ratio": 0.2
+      }
+    },
+    "attack": {
+      "name": "none",
+      "malicious_ratio": 0.2,
+      "gaussian": {
+        "sigma": 5.0
+      },
+      "sign_flip": {
+        "scale": 5.0
+      },
+      "drift_mimicking": {
+        "epsilon": 1.0,
+        "direction": "anti_drift",
+        "drift_estimator": "oracle",
+        "ewma_decay": 0.9,
+        "seed": 0,
+        "k_subspace": 3
+      }
+    },
+    "eval": {
+      "metric": "auc",
+      "threshold": "percentile",
+      "percentile": 99.0
+    },
+    "logging": {
+      "out_dir": "results",
+      "save_per_round": false
+    }
+  },
+  "n_done": 2,
+  "n_total": 2
+}

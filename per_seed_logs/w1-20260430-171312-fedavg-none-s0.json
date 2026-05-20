@@ -1,0 +1,97 @@
+{
+  "result": {
+    "aggregator": "fedavg",
+    "attack": "none",
+    "seed": 0,
+    "malicious_ratio": 0.2,
+    "malicious_indices": [],
+    "rounds": 3,
+    "global_auc": 0.7666343992603329,
+    "per_client_auc": {
+      "machine-1-1": 0.9036804725864315,
+      "machine-1-2": 0.8982864416125802,
+      "machine-1-3": 0.777401056430908,
+      "machine-1-4": 0.8248132743804955,
+      "machine-1-5": 0.9276278288580639,
+      "machine-1-6": 0.9098886255641103,
+      "machine-1-7": 0.8032448528062545,
+      "machine-1-8": 0.6447904811797365,
+      "machine-2-1": 0.7141420917386926,
+      "machine-2-2": 0.6393885207830078,
+      "machine-2-3": 0.92429266650275,
+      "machine-2-4": 0.8466400818891346,
+      "machine-2-5": 0.9150607111031636,
+      "machine-2-6": 0.878845686237657,
+      "machine-2-7": 0.9403671002084938,
+      "machine-2-8": 0.9902781533358571,
+      "machine-2-9": 0.9737975948534545,
+      "machine-3-1": 0.8952392638891066,
+      "machine-3-2": 0.6332455485247945,
+      "machine-3-3": 0.703339013943035,
+      "machine-3-4": 0.926501370351847,
+      "machine-3-5": 0.7719152052008844,
+      "machine-3-6": 0.9490921315006834,
+      "machine-3-7": 0.6814337540659652,
+      "machine-3-8": 0.9072654252802046,
+      "machine-3-9": 0.8661817430968783,
+      "machine-3-10": 0.8604189651262506,
+      "machine-3-11": 0.8915509712065431
+    },
+    "n_test_windows": 708308,
+    "train_seconds": 225.4,
+    "device": "cuda",
+    "synthetic": false
+  },
+  "config": {
+    "experiment": {
+      "name": "w1-baseline",
+      "seed": 0,
+      "device": "cuda"
+    },
+    "data": {
+      "dataset": "smd",
+      "root": "${SMD_ROOT}",
+      "window": 5,
+      "stride": 1,
+      "normalize": "zscore",
+      "shard_by": "entity",
+      "num_clients": 28
+    },
+    "model": {
+      "name": "usad",
+      "hidden_dim": 40,
+      "alpha": 0.5,
+      "beta": 0.5
+    },
+    "fl": {
+      "rounds": 3,
+      "local_epochs": 5,
+      "batch_size": 128,
+      "lr": "1e-3",
+      "optimizer": "adam",
+      "aggregator": "fedavg",
+      "trimmed_mean": {
+        "trim_ratio": 0.2
+      }
+    },
+    "attack": {
+      "name": "none",
+      "malicious_ratio": 0.2,
+      "gaussian": {
+        "sigma": 1.0
+      },
+      "sign_flip": {
+        "scale": 1.0
+      }
+    },
+    "eval": {
+      "metric": "auc",
+      "threshold": "percentile",
+      "percentile": 99.0
+    },
+    "logging": {
+      "out_dir": "results",
+      "save_per_round": false
+    }
+  }
+}

@@ -1,0 +1,4 @@
+fl:
+  aggregator: trimmed_mean
+  trimmed_mean:
+    trim_ratio: 0.2

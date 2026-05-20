@@ -1,0 +1,47 @@
+{
+  "log": [
+    {
+      "round": 0,
+      "train_loss_mean": 0.27113859831514686,
+      "global_delta_norm": 14.189752056546167,
+      "client_delta_norm_mean": 25.177030069528012,
+      "global_auc": 0.7749803217113275,
+      "round_seconds": 46.1
+    },
+    {
+      "round": 1,
+      "train_loss_mean": 0.19863934726590254,
+      "global_delta_norm": 12.692917762842246,
+      "client_delta_norm_mean": 20.64241706586089,
+      "global_auc": 0.776041488323225,
+      "round_seconds": 45.7
+    },
+    {
+      "round": 2,
+      "train_loss_mean": 0.16449084134193173,
+      "global_delta_norm": 10.352759166860999,
+      "client_delta_norm_mean": 18.59752814250402,
+      "global_auc": 0.7783848317616089,
+      "round_seconds": 45.8
+    },
+    {
+      "round": 3,
+      "train_loss_mean": 0.14360162556703226,
+      "global_delta_norm": 7.854151358271199,
+      "client_delta_norm_mean": 16.025807638778296,
+      "global_auc": 0.7781946077717141,
+      "round_seconds": 45.8
+    },
+    {
+      "round": 4,
+      "train_loss_mean": 0.13016835925127374,
+      "global_delta_norm": 6.189279121078872,
+      "client_delta_norm_mean": 14.359488853774463,
+      "global_auc": 0.7771834205175905,
+      "round_seconds": 45.9
+    }
+  ],
+  "init_auc": 0.7622487441390777,
+  "model": "lstm_ae",
+  "hidden_dim": 64
+}
